@@ -2,6 +2,8 @@ let Hunger = 100;
 let Sauberkeit = 100;
 let Spaß = 100;
 
+let currentVideo = "vid-happy"
+
 const hungerBar = document.getElementById('hungerBar');
 const sauberkeitBar = document.getElementById('sauberkeitBar');
 const spassBar = document.getElementById('spassBar');
@@ -10,59 +12,62 @@ function clamp(value) {
     return Math.max(0, Math.min(100, value));
 }
 
-function updateBars() {
+function render() {
     hungerBar.classList.toggle("empty", Hunger <= 9);
-sauberkeitBar.classList.toggle("empty", Sauberkeit <= 9);
-spassBar.classList.toggle("empty", Spaß <= 9);
+    sauberkeitBar.classList.toggle("empty", Sauberkeit <= 9);
+    spassBar.classList.toggle("empty", Spaß <= 9);
 
-    Hunger = clamp(Hunger)
-    Sauberkeit = clamp(Sauberkeit)
-    Spaß = clamp(Spaß)
     hungerBar.style.width = Hunger + '%';
     sauberkeitBar.style.width = Sauberkeit + '%';
     spassBar.style.width = Spaß + '%';
+
+    const videoToShow = document.getElementById(currentVideo);
+    const istVideoSichtbar = !videoToShow.classList.contains("hidden-vids"); 
+    if (!istVideoSichtbar) {
+        document.querySelectorAll(".vid").forEach(v => v.classList.add('hidden-vids'));
+        videoToShow.classList.remove('hidden-vids');
+    }
 }
 
 function feed() {
-    console.log(Hunger)
     Hunger = Hunger + 5
-    console.log(Hunger)
-
 }
+
 function clean() {
     Sauberkeit = Sauberkeit + 5
-
 }
 
 function play() {
     Spaß = Spaß + 5
-    
 }
 
-function showVideo(video) {
-    document.querySelectorAll(".vid").forEach(v => v.classList.add('hidden-vids'));
-    document.getElementById(video).classList.remove('hidden-vids');
-}
-
-setInterval(() => {
+function spielLogik() {
     if (Hunger > 9) Hunger -= 0.25;
     if (Sauberkeit > 9) Sauberkeit -= 0.5;
     if (Spaß > 9) Spaß -= 0.7;
 
     if (Hunger <= 9) {
         hungerBar.classList.add("empty");
-        showVideo("vid-hungry");
+        currentVideo = "vid-hungry"
     } else if (Sauberkeit <= 9) {
         sauberkeitBar.classList.add("empty");
-        showVideo("vid-dirty");
+        currentVideo = "vid-dirty"
     } else if (Spaß <= 9) {
         spassBar.classList.add("empty");
-        showVideo("vid-sad");
+        currentVideo = "vid-sad"
     } else {
-        showVideo("vid-happy")
+        currentVideo = "vid-happy"
     }
- 
-    updateBars();
+
+    Hunger = clamp(Hunger)
+    Sauberkeit = clamp(Sauberkeit)
+    Spaß = clamp(Spaß)
+}
+
+
+setInterval(() => {
+    spielLogik();
+    render();
 }, 100);
 
-updateBars();
+render();
