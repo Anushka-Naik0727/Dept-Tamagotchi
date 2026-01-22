@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Tamagotchi</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <div id="vid-happy" class="vid">
+    <video autoplay muted loop>
+      <source src="./assets/videos/Happy/Fluffy-happy-animated.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div id="vid-sad" class="hidden-vids vid">
+    <video autoplay loop muted aria-hidden="true">
+      <source src="./assets/videos/Sad/Fluffy-sad-animated.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div id="vid-dirty" class="hidden-vids vid">
+    <video autoplay loop muted aria-hidden="true">
+      <source src="./assets/videos/Dirty/Fluffy-dirty-animated.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div id="vid-hungry" class="hidden-vids vid">
+    <video autoplay loop muted aria-hidden="true">
+      <source src="./assets/videos/Hungry/Fluffy-hungry-animated.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="status-box">
+    <h2>Fluffy</h2>
+
+    <h6>Hunger</h6>
+    <div class="status-bar-outline">
+      <div class="status-bar-fill" id="hungerBar">
+        <svg class="status-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <g clip-path="url(#clip0_326_68)">
+            <path
+              d="M1.77734 0.948242C9.30638 0.446307 15.5534 6.6927 15.0518 14.2217C15.0221 14.667 14.667 15.0221 14.2217 15.0518C6.6927 15.5534 0.446307 9.30638 0.948242 1.77734C0.978097 1.33233 1.33233 0.978097 1.77734 0.948242Z"
+              fill="white" />
+          </g>
+          <defs>
+            <clipPath id="clip0_326_68">
+              <rect width="16" height="16" fill="white" />
+            </clipPath>
+          </defs>
+        </svg>
+      </div>
+
+    </div>
+
+    <h6>Sauberkeit</h6>
+
+    <div class="status-bar-outline">
+      <div class="status-bar-fill" id="sauberkeitBar"><svg class="status-icon" width="14" height="14"
+          viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M4.3584 1.41089C5.61733 -0.470206 8.38365 -0.470207 9.64258 1.41089L10.4736 2.65308C10.7049 2.99869 11.002 3.2958 11.3477 3.5271L12.5898 4.35815C14.4709 5.61708 14.4709 8.38341 12.5898 9.64233L11.3477 10.4734C11.002 10.7047 10.7049 11.0018 10.4736 11.3474L9.64258 12.5896C8.38365 14.4707 5.61733 14.4707 4.3584 12.5896L3.52734 11.3474C3.29604 11.0018 2.99893 10.7047 2.65332 10.4734L1.41113 9.64233C-0.469962 8.38341 -0.469962 5.61708 1.41113 4.35815L2.65332 3.5271C2.99893 3.2958 3.29604 2.99869 3.52734 2.65308L4.3584 1.41089Z"
+            fill="white" />
+        </svg></div>
+
+    </div>
+
+    <h6>Spaß</h6>
+    <div class="status-bar-outline">
+      <div class="status-bar-fill funBar" id="spassBar"><svg class="status-icon" width="16" height="16"
+          viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M8 1C11.866 1 15 4.13401 15 8C15 11.866 11.866 15 8 15C4.13401 15 1 11.866 1 8C1 4.13401 4.13401 1 8 1Z"
+            fill="white" />
+        </svg></div>
+
+    </div>
+  </div>
+
+  <div class="actions-box">
+    <div class="button-feed buttons"><button onclick="feed()">
+        <svg class="icon-eat icons" draggable="true" width="71" height="71" viewBox="0 0 71 71" fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M4.29004 0.141357C41.9358 -2.3682 73.1697 28.8657 70.6602 66.5115C70.5117 68.7381 68.7383 70.5115 66.5117 70.6599C28.866 73.1695 -2.36795 41.9355 0.141602 4.28979C0.29004 2.06322 2.06346 0.289796 4.29004 0.141357Z"
+            fill="#FF7936" />
+        </svg>
+        <h6>Füttern</h6>
+      </button>
+    </div>
+    <div class="button-clean buttons"><button onclick="clean()">
+        <svg class="icon-clean icons" width="80" height="80" viewBox="0 0 80 80" fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M26.7891 12.0537C33.0837 2.64824 46.9134 2.64823 53.208 12.0537L57.3643 18.2646C58.5208 19.9927 60.0054 21.4773 61.7334 22.6338L67.9443 26.79C77.3498 33.0847 77.3498 46.9143 67.9443 53.209L61.7334 57.3652C60.0054 58.5217 58.5208 60.0063 57.3643 61.7344L53.208 67.9453C46.9134 77.3508 33.0837 77.3508 26.7891 67.9453L22.6328 61.7344C21.4763 60.0063 19.9917 58.5217 18.2637 57.3652L12.0527 53.209C2.64734 46.9144 2.64749 33.0857 12.0527 26.791L18.2637 22.6338C19.9917 21.4773 21.4763 19.9927 22.6328 18.2646L26.7891 12.0537Z"
+            fill="#005EDA" />
+        </svg>
+        <h6>Waschen</h6>
+      </button>
+    </div>
+    <div class="button-play buttons"><button onclick="play()">
+        <svg class="icon-play icons" width="80" height="80" viewBox="0 0 80 80" fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <path d="M40 5C59.33 5 75 20.67 75 40C75 59.33 59.33 75 40 75C20.67 75 5 59.33 5 40C5 20.67 20.67 5 40 5Z"
+            fill="#FFA7D5" />
+        </svg>
+        <h6>Spielen</h6>
+      </button>
+    </div>
+
+    <script src="./script.js"></script>
+
+</body>
+
+</html>
