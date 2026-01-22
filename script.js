@@ -66,37 +66,3 @@ setInterval(() => {
 }, 100);
 
 updateBars();
-document.querySelectorAll('.icons').forEach(icon => {
-    button.style.position = 'relative'; // Ausgangsposition relativ
-    button.style.zIndex = 1;
-
-    icon.addEventListener('mousedown', (e) => {
-        button.style.cursor = 'grabbing';
-        icon.style.position = 'absolute'; // jetzt frei bewegbar
-        icon.style.zIndex = 1000;
-
-        // Icon direkt unter Maus platzieren
-        function moveAt(pageX, pageY) {
-            icon.style.left = pageX - icon.offsetWidth / 2 + 'px';
-            icon.style.top = pageY - icon.offsetHeight / 2 + 'px';
-        }
-
-        moveAt(e.pageX, e.pageY);
-
-        // Mausbewegung tracken
-        function onMouseMove(event) {
-            moveAt(event.pageX, event.pageY);
-        }
-
-        document.addEventListener('mousemove', onMouseMove);
-
-        // Loslassen → Drag beenden
-        icon.addEventListener('mouseup', () => {
-            document.removeEventListener('mousemove', onMouseMove);
-            icon.style.cursor = 'grab';
-        }, { once: true });
-    });
-
-    // Standard Drag verhindern (verhindert blauen Ghost-Cursor)
-    icon.ondragstart = () => false;
-});
