@@ -166,6 +166,7 @@
  .buttons button {
     transition: transform 0.2s, button--shadow 0.2s; 
     cursor: grab;
+    touch-action: manipulation;
 }
 
 .buttons button:hover  {
